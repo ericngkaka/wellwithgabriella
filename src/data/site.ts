@@ -64,6 +64,10 @@ export const siteConfig = {
     whatsappDisplay: '+852 9751 9562',
     telephone: '+852-9751-9562',
     email: 'hello@wellwithgabriella.com',
+    googleFormUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScFWnxs8a2MZqnS6veV-2ghlurG43afQd_5YWvi9jh-FVLBEg/viewform',
+    googleFormEmbedUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScFWnxs8a2MZqnS6veV-2ghlurG43afQd_5YWvi9jh-FVLBEg/viewform?embedded=true',
     replyPromise: {
       zh: '一般於 24 小時內回覆 WhatsApp 或電郵查詢',
       en: 'Typically replies to WhatsApp and email inquiries within 24 hours',

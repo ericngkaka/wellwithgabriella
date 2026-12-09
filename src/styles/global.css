@@ -487,7 +487,34 @@ tr:last-child td {
   font-size: 0.95rem;
 }
 
-/* Form */
+/* Form & Embedded Google Form */
+.google-form-wrap {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.google-form-embed {
+  display: block;
+  width: 100%;
+  min-height: 780px;
+  border: 0;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .contact-grid {
+    grid-template-columns: 0.85fr 1.25fr;
+  }
+}
+
 .contact-form {
   display: grid;
   gap: 1rem;

@@ -35,7 +35,7 @@ const description =
       </h1>
       <p class="lead-answer">{description}</p>
 
-      <div class="grid-2" style="align-items: start;">
+      <div class="contact-grid">
         <div class="card">
           <h2>{lang === 'zh' ? '即時 WhatsApp 預約' : 'Direct WhatsApp Booking'}</h2>
           <p class="muted">{siteConfig.contact.replyPromise[lang]}</p>
@@ -75,47 +75,36 @@ const description =
         </div>
 
         <div class="card">
-          <h2>{lang === 'zh' ? '網上查詢表單（草稿結構）' : 'Online Inquiry Form (Draft)'}</h2>
+          <h2>{lang === 'zh' ? '網上預約及查詢表單' : 'Online Assessment & Inquiry Form'}</h2>
           <p class="muted">
             {
               lang === 'zh'
-                ? '註：部署前需接駁免費表單收件服務（例如 Formspree 或 Web3Forms），並用另一部電話號碼實測收件。'
-                : 'Note: Connect a form endpoint (e.g., Formspree or Web3Forms) before launch and test with a secondary number.'
+                ? '可直接於下方填寫 Gabriella｜Personal Training 健身指導預約表單，或按此在新分頁開啟。'
+                : 'Complete the WellWithGabriella Personal Training inquiry form below, or open it in a new tab.'
             }
+            {' '}
+            <a
+              href={siteConfig.contact.googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lang === 'zh' ? '在新分頁開啟表單 ↗' : 'Open form in new tab ↗'}
+            </a>
           </p>
-          <form class="contact-form" action={`mailto:${siteConfig.contact.email}`} method="post" enctype="text/plain">
-            <div class="field">
-              <label for="name">{lang === 'zh' ? '你的稱呼' : 'Your Name'}</label>
-              <input id="name" name="name" type="text" required />
-            </div>
-            <div class="field">
-              <label for="phone">{lang === 'zh' ? 'WhatsApp / 聯絡電話' : 'WhatsApp / Phone'}</label>
-              <input id="phone" name="phone" type="tel" required />
-            </div>
-            <div class="field">
-              <label for="district">{lang === 'zh' ? '偏好地區' : 'Preferred District'}</label>
-              <select id="district" name="district">
-                <option value="hung-hom">{lang === 'zh' ? '紅磡 Hung Hom' : 'Hung Hom'}</option>
-                <option value="happy-valley">
-                  {lang === 'zh' ? '跑馬地 Happy Valley' : 'Happy Valley'}
-                </option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="goal">{lang === 'zh' ? '訓練目標／想改善問題' : 'Training Goal / Focus'}</label>
-              <textarea
-                id="goal"
-                name="goal"
-                rows="4"
-                placeholder={lang === 'zh'
-                  ? '例如：改善肩頸緊繃、建立核心肌力、初學者安全入門...'
-                  : 'e.g. posture correction, lower-back comfort, beginner strength...'}
-              ></textarea>
-            </div>
-            <button class="btn btn-primary" type="submit">
-              {lang === 'zh' ? '送出查詢' : 'Send Inquiry'}
-            </button>
-          </form>
+          <div class="google-form-wrap">
+            <iframe
+              class="google-form-embed"
+              src={siteConfig.contact.googleFormEmbedUrl}
+              title={
+                lang === 'zh'
+                  ? 'Gabriella｜Personal Training 健身指導預約表單'
+                  : 'Gabriella Personal Training Inquiry Form'
+              }
+              loading="lazy"
+            >
+              {lang === 'zh' ? '載入中…' : 'Loading…'}
+            </iframe>
+          </div>
         </div>
       </div>
     </div>
