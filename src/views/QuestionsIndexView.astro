@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { siteConfig, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const entries = (await getCollection('questions', ({ data }) => data.lang === lang)).sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt),
+);
+
+const basePath = lang === 'zh' ? '/questions/' : '/en/questions/';
+const pageTitle =
+  lang === 'zh'
+    ? `訓練知識與常見疑問專欄｜${siteConfig.brandName}`
+    : `Training Guides & Movement Q&A | ${siteConfig.brandName}`;
+
+const description =
+  lang === 'zh'
+    ? '一篇一個具體問題與直接答案：涵蓋紅磡及跑馬地私人教練選擇、矯正性訓練、新手安全增肌及肩頸腰背改善知識。'
+    : 'One question, one direct answer: practical movement guides covering personal training in Hung Hom & Happy Valley, corrective exercise, and safe strength building.';
+---
+
+<BaseLayout lang={lang} pageKey="questions" title={pageTitle} description={description}>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{lang === 'zh' ? '問題頁專欄（第 5–7 週內容模版）' : 'Movement Q&A Guides'}</span>
+      <h1>{lang === 'zh' ? '一條問題，一個直接答案' : 'Training Guides & Direct Answers'}</h1>
+      <p class="lead-answer">{description}</p>
+
+      <div class="grid-2">
+        {
+          entries.map((entry) => (
+            <article class="card">
+              <span class="badge">{entry.data.category}</span>
+              <h2>
+                <a href={`${basePath}${entry.data.slugKey}/`} style="text-decoration: none; color: inherit;">
+                  {entry.data.title}
+                </a>
+              </h2>
+              <p class="muted">{entry.data.directAnswer}</p>
+              <div style="margin-top: auto;">
+                <a class="btn btn-secondary btn-sm" href={`${basePath}${entry.data.slugKey}/`}>
+                  {lang === 'zh' ? '閱讀完整解答' : 'Read full guide'}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { getPagePath, uiText } from '../data/i18n';
+
+interface Props {
+  entry: CollectionEntry<'questions'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { Content } = await render(entry);
+const t = uiText[lang];
+const whatsappUrl = getWhatsAppUrl(lang);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.directAnswer,
+  datePublished: entry.data.publishedAt,
+  author: {
+    '@type': 'Person',
+    name: siteConfig.coachName,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.brandName,
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="questions"
+  title={`${entry.data.title} | ${siteConfig.brandName}`}
+  description={entry.data.directAnswer}
+  schemas={[articleSchema]}
+>
+  <article class="section">
+    <div class="container" style="max-width: 780px;">
+      <span class="badge">{entry.data.category}</span>
+      <h1 style="margin-top: 0.75rem;">{entry.data.title}</h1>
+      <p class="lead-answer">{entry.data.directAnswer}</p>
+
+      <div class="card" style="padding: 1.75rem;">
+        <Content />
+      </div>
+
+      <div class="cta-row" style="margin-top: 2rem;">
+        <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          {t.bookCta}
+        </a>
+        <a class="btn btn-secondary" href={getPagePath(lang, 'questions')}>
+          {lang === 'zh' ? '返回全部問題' : 'Back to all guides'}
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,187 @@
+---
+import '../styles/global.css';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { getAlternatePath, getPagePath, navItems, uiText, type PageKey } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  pageKey: PageKey;
+  title: string;
+  description: string;
+  schemas?: Record<string, unknown>[];
+  showDraftNotice?: boolean;
+}
+
+const {
+  lang,
+  pageKey,
+  title,
+  description,
+  schemas = [],
+  showDraftNotice = true,
+} = Astro.props;
+
+const t = uiText[lang];
+const currentPath = Astro.url.pathname;
+const zhUrl = new URL(getAlternatePath(currentPath, 'zh'), siteConfig.siteUrl).toString();
+const enUrl = new URL(getAlternatePath(currentPath, 'en'), siteConfig.siteUrl).toString();
+const canonicalUrl = lang === 'zh' ? zhUrl : enUrl;
+const switchPath = getAlternatePath(currentPath, lang === 'zh' ? 'en' : 'zh');
+const whatsappUrl = getWhatsAppUrl(lang);
+const htmlLang = lang === 'zh' ? 'zh-HK' : 'en';
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-HK" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_HK' : 'en_HK'} />
+
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
+
+    {
+      showDraftNotice && (
+        <div class="notice-bar">
+          <div class="container">{t.draftNotice}</div>
+        </div>
+      )
+    }
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={getPagePath(lang, 'home')}>
+          WellWith<span>Gabriella</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {
+            navItems.map((item) => (
+              <a
+                href={getPagePath(lang, item.key)}
+                aria-current={pageKey === item.key ? 'page' : undefined}
+              >
+                {item.label[lang]}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="header-actions">
+          <a class="lang-switch" href={switchPath} hreflang={lang === 'zh' ? 'en' : 'zh-HK'}>
+            {t.langLabel}
+          </a>
+          <a
+            class="btn btn-primary btn-sm"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.bookCta}
+          </a>
+
+          <details class="mobile-menu">
+            <summary aria-label={t.navMenu}>☰</summary>
+            <nav class="mobile-drawer" aria-label="Mobile navigation">
+              {
+                navItems.map((item) => (
+                  <a
+                    href={getPagePath(lang, item.key)}
+                    aria-current={pageKey === item.key ? 'page' : undefined}
+                  >
+                    {item.label[lang]}
+                  </a>
+                ))
+              }
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={getPagePath(lang, 'home')}>
+              WellWith<span>Gabriella</span>
+            </a>
+            <p class="muted">{t.footerTagline}</p>
+            <p class="muted">
+              {lang === 'zh' ? '服務地區：紅磡、跑馬地' : 'Areas: Hung Hom, Happy Valley'} ·{' '}
+              {siteConfig.hourlyRateText[lang]}
+            </p>
+          </div>
+
+          <div>
+            <h3>{lang === 'zh' ? '網站導覽' : 'Navigation'}</h3>
+            <ul class="footer-links">
+              {
+                navItems.map((item) => (
+                  <li>
+                    <a href={getPagePath(lang, item.key)}>{item.label[lang]}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h3>{lang === 'zh' ? '聯絡與預約' : 'Contact'}</h3>
+            <ul class="footer-links">
+              <li>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  WhatsApp: {siteConfig.contact.whatsappDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+              </li>
+              {
+                siteConfig.socials.instagram && (
+                  <li>
+                    <a
+                      href={siteConfig.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Instagram ({siteConfig.socials.instagramHandle})
+                    </a>
+                  </li>
+                )
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 {siteConfig.brandName}. {t.footerRights}</span>
+          <span>NASM-ICPT · NASM-CES · CFSC Lv1 &amp; 2 · FRSA · NKT Lv1</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

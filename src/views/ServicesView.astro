@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { uiText } from '../data/i18n';
+import { buildServicesSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiText[lang];
+const whatsappUrl = getWhatsAppUrl(lang);
+
+const pageTitle =
+  lang === 'zh'
+    ? `服務方案與收費｜HK$700–$1,000/小時｜${siteConfig.brandName}`
+    : `Training Programs & Rates | HK$700–$1,000/hr | ${siteConfig.brandName}`;
+
+const description =
+  lang === 'zh'
+    ? 'WellWithGabriella 於紅磡及跑馬地提供一對一私人健身訓練，收費 HK$700–$1,000/小時，涵蓋首次體態評估、10堂矯正與功能性肌力課程及20堂長期身心健康指導。'
+    : 'WellWithGabriella offers 1-on-1 personal training in Hung Hom and Happy Valley at HK$700–$1,000/hr across initial posture assessment, 10-session corrective strength, and 20-session wellness coaching.';
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="services"
+  title={pageTitle}
+  description={description}
+  schemas={[buildServicesSchema(lang)]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{lang === 'zh' ? '服務與收費' : 'Programs & Pricing'}</span>
+      <h1>
+        {
+          lang === 'zh'
+            ? '紅磡・跑馬地一對一私人健身訓練方案'
+            : '1-on-1 Personal Training Programs in Hung Hom & Happy Valley'
+        }
+      </h1>
+      <p class="lead-answer">{description}</p>
+
+      <div class="table-wrap" style="margin-bottom: 2.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>{t.tableHeaders.package}</th>
+              <th>{t.tableHeaders.audience}</th>
+              <th>{t.tableHeaders.duration}</th>
+              <th>{t.tableHeaders.price}</th>
+              <th>{t.tableHeaders.location}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              siteConfig.packages.map((pkg) => (
+                <tr>
+                  <td>
+                    <strong>{pkg.name[lang]}</strong>
+                  </td>
+                  <td>{pkg.audience[lang]}</td>
+                  <td>{pkg.duration[lang]}</td>
+                  <td>{pkg.price[lang]}</td>
+                  <td>{pkg.location[lang]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: grid; gap: 1.5rem;">
+        {
+          siteConfig.packages.map((pkg) => (
+            <section class={`card ${pkg.featured ? 'card-featured' : ''}`} id={pkg.id}>
+              <span class="badge">{pkg.duration[lang]} · {pkg.location[lang]}</span>
+              <h2>{pkg.name[lang]}</h2>
+              <p class="price-tag">{pkg.price[lang]}</p>
+              <p>
+                <strong>{pkg.summary[lang]}</strong>
+              </p>
+              <ul class="check-list">
+                {pkg.highlights[lang].map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="cta-row">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.bookCta}
+                </a>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

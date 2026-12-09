@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { getPagePath, uiText } from '../data/i18n';
+import { buildPersonSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiText[lang];
+const whatsappUrl = getWhatsAppUrl(lang);
+
+const pageTitle =
+  lang === 'zh'
+    ? `關於 Gabriella｜紅磡・跑馬地女健身教練資歷｜${siteConfig.brandName}`
+    : `About Gabriella | Female Personal Trainer Credentials | ${siteConfig.brandName}`;
+
+const description =
+  lang === 'zh'
+    ? '認識 WellWithGabriella 主理教練 Gabriella：持有 NASM-ICPT、NASM-CES、CFSC Lv1 & 2、FRSA、NKT Lv1 及哈佛身心健康教練資歷，於紅磡及跑馬地提供一對一訓練。'
+    : 'Meet Gabriella, founder of WellWithGabriella. Certified in NASM-ICPT, NASM-CES, CFSC Level 1 & 2, FRSA, NKT Lv1, and Harvard Lifestyle & Wellness Coaching in Hung Hom and Happy Valley.';
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="about"
+  title={pageTitle}
+  description={description}
+  schemas={[buildPersonSchema(lang)]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{lang === 'zh' ? '關於主理教練' : 'About Your Coach'}</span>
+      <h1>
+        {
+          lang === 'zh'
+            ? 'Gabriella｜WellWithGabriella 主理女私人健身教練'
+            : 'Gabriella | Founder & Lead Coach at WellWithGabriella'
+        }
+      </h1>
+      <p class="lead-answer">{description}</p>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card">
+          <h2>{lang === 'zh' ? '教學理念與方向' : 'Coaching Philosophy'}</h2>
+          <p>
+            {
+              lang === 'zh'
+                ? '好多人以為做運動一定要練到筋疲力竭先叫有效，結果未見到成效就先遇到肩頸緊繃或膝蓋、腰背不適。我重視嘅係幫每位學員建立「懂自己身體」嘅訓練基礎——先評估關節活動度與肌肉神經控制，再循序漸進加強肌力。'
+                : 'Effective training should never mean pushing through joint pain or exhaustion. My focus is helping every client understand how their body moves—screening mobility and neuromuscular control first, then building durable strength step by step.'
+            }
+          </p>
+          <p class="muted">
+            {
+              lang === 'zh'
+                ? '（個人故事／為何成為教練段落：可按 Gabriella 本人真實經歷微調補充）'
+                : '(Personal story / why I coach paragraph: ready to refine with Gabriella’s own journey.)'
+            }
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              {t.bookCta}
+            </a>
+            <a class="btn btn-secondary" href={getPagePath(lang, 'locations')}>
+              {lang === 'zh' ? '查看授課地區' : 'View Locations'}
+            </a>
+          </div>
+        </div>
+
+        <div class="fact-box">
+          <h2>{lang === 'zh' ? '教練相片預留位' : 'Coach Portrait Slot'}</h2>
+          <p class="muted">
+            {
+              lang === 'zh'
+                ? '建議放一張清晰正面教學照／個人照（使用真實檔案如 /images/gabriella.jpg，並設定明確寬高避免版面跳動）。'
+                : 'Recommended: place a clear coaching portrait at /images/gabriella.jpg with explicit width and height attributes for fast LCP.'
+            }
+          </p>
+          <ul class="fact-list">
+            <li>
+              <span class="fact-label">{lang === 'zh' ? '服務地區' : 'Service Districts'}</span>
+              {siteConfig.districts[lang].join('、')}
+            </li>
+            <li>
+              <span class="fact-label">{lang === 'zh' ? '授課語言' : 'Languages'}</span>
+              {lang === 'zh' ? '廣東話、英語' : 'Cantonese & English'}
+            </li>
+            <li>
+              <span class="fact-label">{lang === 'zh' ? '收費範圍' : 'Session Rate'}</span>
+              {siteConfig.hourlyRateText[lang]}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>
+        {
+          lang === 'zh'
+            ? '專業認證及培訓資歷（全名一覽）'
+            : 'Verified Qualifications & Certifications'
+        }
+      </h2>
+      <p class="muted">
+        {
+          lang === 'zh'
+            ? '以下列出 Gabriella 所持專業認證全名，供學員查核（認證年份可於確認後補上）：'
+            : 'Complete list of Gabriella’s professional credentials (certification years can be added once confirmed):'
+        }
+      </p>
+
+      <div class="grid-2">
+        {
+          siteConfig.credentials.map((cred) => (
+            <article class="card">
+              <span class="badge">{cred.issuer}</span>
+              <h3>{cred.nameEn}</h3>
+              <p class="muted">{cred.nameZh}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { getPagePath, uiText } from '../data/i18n';
+import { buildFaqSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiText[lang];
+const whatsappUrl = getWhatsAppUrl(lang);
+
+const pageTitle =
+  lang === 'zh'
+    ? `常見問題 FAQ｜紅磡・跑馬地私人教練｜${siteConfig.brandName}`
+    : `Frequently Asked Questions | ${siteConfig.brandName}`;
+
+const description =
+  lang === 'zh'
+    ? '解答關於 WellWithGabriella 紅磡及跑馬地私人健身訓練收費（HK$700–$1,000/小時）、NASM-CES/CFSC/NKT 專業資歷、初學者安排及首次評估流程。'
+    : 'Direct answers on WellWithGabriella personal training rates (HK$700–$1,000/hr) in Hung Hom & Happy Valley, NASM-CES/CFSC/NKT credentials, beginner suitability, and first assessment details.';
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="faq"
+  title={pageTitle}
+  description={description}
+  schemas={[buildFaqSchema(siteConfig.faqs, lang)]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h1>
+        {
+          lang === 'zh'
+            ? '紅磡・跑馬地私人健身訓練常見問題'
+            : 'Personal Training Frequently Asked Questions'
+        }
+      </h1>
+      <p class="lead-answer">{description}</p>
+
+      <div class="faq-list">
+        {
+          siteConfig.faqs.map((item) => (
+            <article class="faq-item" id={item.id}>
+              <h2>{item.question[lang]}</h2>
+              <p class="direct-answer">{item.directAnswer[lang]}</p>
+              {item.details && <p class="faq-extra">{item.details[lang]}</p>}
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="cta-row" style="margin-top: 2rem;">
+        <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          {t.bookCta}
+        </a>
+        <a class="btn btn-secondary" href={getPagePath(lang, 'questions')}>
+          {lang === 'zh' ? '閱讀更多訓練知識' : 'Explore Training Guides'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

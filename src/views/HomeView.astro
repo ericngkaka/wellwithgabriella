@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { getPagePath, uiText } from '../data/i18n';
+import { buildLocalBusinessSchema, buildPersonSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const pos = siteConfig.positioning[lang];
+const t = uiText[lang];
+const whatsappUrl = getWhatsAppUrl(lang);
+
+const pageTitle =
+  lang === 'zh'
+    ? `${siteConfig.brandName}｜紅磡・跑馬地一對一女健身教練・矯正性訓練`
+    : `${siteConfig.brandName} | 1-on-1 Female Personal Trainer in Hung Hom & Happy Valley`;
+
+const schemas = [buildLocalBusinessSchema(lang), buildPersonSchema(lang)];
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="home"
+  title={pageTitle}
+  description={pos.directSummary}
+  schemas={schemas}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{pos.eyebrow}</span>
+        <h1>{pos.h1}</h1>
+        <p class="lead-answer">{pos.directSummary}</p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.bookCta}
+          </a>
+          <a class="btn btn-secondary" href={getPagePath(lang, 'services')}>
+            {t.viewServices}
+          </a>
+        </div>
+      </div>
+
+      <aside class="fact-box" aria-label={lang === 'zh' ? '教練重點資料' : 'Coach Quick Facts'}>
+        <h2>{lang === 'zh' ? '教練資料一覽' : 'Coach Snapshot'}</h2>
+        <ul class="fact-list">
+          <li>
+            <span class="fact-label">{lang === 'zh' ? '品牌 / 教練' : 'Brand / Coach'}</span>
+            {siteConfig.brandName} ({siteConfig.coachName})
+          </li>
+          <li>
+            <span class="fact-label">{lang === 'zh' ? '授課地區' : 'Training Areas'}</span>
+            {siteConfig.districts[lang].join(' · ')}
+          </li>
+          <li>
+            <span class="fact-label">{lang === 'zh' ? '收費參考' : 'Hourly Rate'}</span>
+            {siteConfig.hourlyRateText[lang]}
+          </li>
+          <li>
+            <span class="fact-label">{lang === 'zh' ? '核心資歷' : 'Core Credentials'}</span>
+            NASM-ICPT · NASM-CES · CFSC Lv1, 2 · FRSA · NKT Lv1 · Harvard Lifestyle &amp; Wellness
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>{lang === 'zh' ? '三個主要訓練方案' : 'Three Coaching Programs'}</h2>
+      <p class="muted">
+        {
+          lang === 'zh'
+            ? '所有訓練均於紅磡或跑馬地一對一進行，收費介乎 HK$700–$1,000／小時。以下三個方案按學員階段設計：'
+            : 'All sessions are coached 1-on-1 in Hung Hom or Happy Valley at HK$700–$1,000/hour across three structured options:'
+        }
+      </p>
+
+      <div class="grid-3">
+        {
+          siteConfig.packages.map((pkg) => (
+            <article class={`card ${pkg.featured ? 'card-featured' : ''}`}>
+              <span class="badge">{pkg.duration[lang]}</span>
+              <h3>{pkg.name[lang]}</h3>
+              <p class="price-tag">{pkg.price[lang]}</p>
+              <p class="muted">{pkg.audience[lang]}</p>
+              <ul class="check-list">
+                {pkg.highlights[lang].map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <div style="margin-top: auto; padding-top: 0.75rem;">
+                <a class="btn btn-secondary btn-sm" href={getPagePath(lang, 'services')}>
+                  {t.learnMore}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{lang === 'zh' ? '為什麼選擇 WellWithGabriella？' : 'Why Train with Gabriella?'}</h2>
+      <p class="lead-answer">
+        {
+          lang === 'zh'
+            ? '有別於只著重流汗或盲目加重嘅一般操練，Gabriella 結合 NASM-CES 矯正性訓練、NKT 神經動能測試與 CFSC 功能性肌力方法，先確保關節活動度與發力順序正確，再安全提升力量，減少受傷與反覆痛症。'
+            : 'Instead of random high-fatigue workouts, Gabriella integrates NASM-CES corrective exercise, NKT neuromuscular screening, and CFSC functional strength principles—restoring proper joint mechanics before building resilient strength.'
+        }
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>{lang === 'zh' ? '1. 矯正評估先行' : '1. Assessment First'}</h3>
+          <p class="muted">
+            {
+              lang === 'zh'
+                ? '運用 NASM-CES 及 NKT Lv1 找出代償肌群與活動度限制，對症安排熱身與強化。'
+                : 'Uses NASM-CES and NKT Lv1 screening to spot compensations and mobility bottlenecks early.'
+            }
+          </p>
+        </div>
+        <div class="card">
+          <h3>{lang === 'zh' ? '2. 安全功能性增肌' : '2. Pain-Free Strength'}</h3>
+          <p class="muted">
+            {
+              lang === 'zh'
+                ? '透過 CFSC Lv1 & 2 及 FRSA 功能性肌力課表，建立日常用得著、保護關節嘅真實力量。'
+                : 'Applies CFSC Level 1 & 2 and FRSA methods to build practical strength that protects your joints.'
+            }
+          </p>
+        </div>
+        <div class="card">
+          <h3>{lang === 'zh' ? '3. 生活習慣可持續' : '3. Sustainable Wellness'}</h3>
+          <p class="muted">
+            {
+              lang === 'zh'
+                ? '融入 Harvard 身心健康教練理念，將訓練配合工作節奏、恢復及日常活動，長遠維持成果。'
+                : 'Incorporates Harvard Lifestyle & Wellness coaching so fitness fits realistically into your daily routine.'
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>{lang === 'zh' ? '學員真實轉變與評估記錄' : 'Client Progress & Case Highlights'}</h2>
+      <p class="muted">
+        {
+          lang === 'zh'
+            ? '註：依事實原則，此欄將只刊登已獲學員同意並有真實追蹤數據（如訓練週數、每週次數及具體體能／姿勢改善）之個案，待 Gabriella 整理實錄後補上。'
+            : 'Note: Following strict factual standards, this section will feature only verified client outcomes (with explicit consent, exact weeks, session frequency, and measurable progress) once compiled.'
+        }
+      </p>
+
+      <div class="grid-3">
+        {
+          [1, 2, 3].map((slot) => (
+            <div class="card">
+              <span class="badge">
+                {lang === 'zh' ? `個案預留位 #${slot}` : `Case Slot #${slot}`}
+              </span>
+              <h3>
+                {lang === 'zh' ? '[待補：學員背景與目標]' : '[Pending: Client Background & Goal]'}
+              </h3>
+              <p class="muted">
+                {lang === 'zh'
+                  ? '格式預留：訓練週數、每週次數、具體改善指標（例如深蹲角度、肩頸緊繃或肌力變化）。'
+                  : 'Reserved format: training duration, weekly frequency, and measurable posture or strength improvement.'}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="cta-row" style="margin-top: 2rem;">
+        <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          {t.bookCta}
+        </a>
+        <a class="btn btn-secondary" href={getPagePath(lang, 'contact')}>
+          {lang === 'zh' ? '填寫查詢表單' : 'Send Inquiry Form'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

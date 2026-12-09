@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getWhatsAppUrl, type Lang } from '../data/site';
+import { getPagePath, uiText } from '../data/i18n';
+import { buildLocalBusinessSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiText[lang];
+const whatsappUrl = getWhatsAppUrl(lang);
+
+const pageTitle =
+  lang === 'zh'
+    ? `紅磡及跑馬地私人健身教練｜授課地點與交通｜${siteConfig.brandName}`
+    : `Hung Hom & Happy Valley Personal Trainer | Training Locations | ${siteConfig.brandName}`;
+
+const description =
+  lang === 'zh'
+    ? 'WellWithGabriella 主要服務香港紅磡（鄰近黃埔、紅磡站）及跑馬地（鄰近電車總站、銅鑼灣），於安靜私人訓練環境提供一對一矯正性運動及功能性肌力指導。'
+    : 'WellWithGabriella coaches 1-on-1 clients in Hung Hom (near Whampoa & Hung Hom MTR) and Happy Valley (near Causeway Bay & Tram Terminus) in focused private studio environments.';
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="locations"
+  title={pageTitle}
+  description={description}
+  schemas={[buildLocalBusinessSchema(lang)]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{lang === 'zh' ? '授課地區' : 'Training Locations'}</span>
+      <h1>
+        {
+          lang === 'zh'
+            ? '紅磡・跑馬地私人健身教練服務範圍'
+            : 'Personal Training in Hung Hom & Happy Valley'
+        }
+      </h1>
+      <p class="lead-answer">{description}</p>
+
+      <div class="grid-2">
+        {
+          siteConfig.districtDetails.map((district) => (
+            <article class="card" id={district.id}>
+              <span class="badge">{district.name[lang]}</span>
+              <h2>{district.headline[lang]}</h2>
+              <p>{district.summary[lang]}</p>
+              <p class="muted">{district.venueNote[lang]}</p>
+              <p class="muted">{district.transitNote[lang]}</p>
+              <div>
+                <strong>{lang === 'zh' ? '鄰近覆蓋區域：' : 'Convenient for nearby areas:'}</strong>
+                <ul class="check-list">
+                  {district.coverage[lang].map((area) => (
+                    <li>{area}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="cta-row" style="margin-top: auto;">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.bookCta}
+                </a>
+                <a class="btn btn-secondary btn-sm" href={getPagePath(lang, 'contact')}>
+                  {lang === 'zh' ? '查詢時段' : 'Check Availability'}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
