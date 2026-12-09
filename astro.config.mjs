@@ -2,7 +2,6 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // TODO: Replace with Gabriella's actual domain once purchased (e.g. https://wellwithgabriella.com)
   site: 'https://wellwithgabriella.com',
   output: 'static',
   integrations: [
