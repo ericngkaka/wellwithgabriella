@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPagePath } from '../data/i18n';
+---
+
+<BaseLayout
+  lang="zh"
+  pageKey="home"
+  title="找不到頁面｜WellWithGabriella"
+  description="此頁面不存在，請返回 WellWithGabriella 首頁瀏覽紅磡及跑馬地一對一私人健身訓練資訊。"
+  showDraftNotice={false}
+>
+  <section class="section">
+    <div class="container" style="max-width: 680px;">
+      <span class="eyebrow">404</span>
+      <h1>找不到此頁面 / Page Not Found</h1>
+      <p class="muted">
+        你打開嘅連結可能已經更改或不存在，請返回主頁繼續瀏覽。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={getPagePath('zh', 'home')}>返回中文首頁</a>
+        <a class="btn btn-secondary" href={getPagePath('en', 'home')}>English Home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
