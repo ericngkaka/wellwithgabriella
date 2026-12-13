@@ -6,7 +6,11 @@ function getSameAsLinks(): string[] {
   );
 }
 
-export function buildLocalBusinessSchema(lang: Lang) {
+export function buildLocalBusinessSchema(
+  lang: Lang,
+  options: { includePriceRange?: boolean } = {},
+) {
+  const { includePriceRange = true } = options;
   const sameAs = getSameAsLinks();
   return {
     '@context': 'https://schema.org',
@@ -15,7 +19,7 @@ export function buildLocalBusinessSchema(lang: Lang) {
     description: siteConfig.positioning[lang].directSummary,
     url: siteConfig.siteUrl,
     telephone: siteConfig.contact.telephone,
-    priceRange: siteConfig.priceRange,
+    ...(includePriceRange ? { priceRange: siteConfig.priceRange } : {}),
     areaServed: siteConfig.districts[lang].map((area) => ({
       '@type': 'Place',
       name: `${area}, Hong Kong`,

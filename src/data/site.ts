@@ -48,6 +48,15 @@ export interface FaqItem {
   details?: LocalizedText;
 }
 
+export interface Testimonial {
+  id: string;
+  name: LocalizedText;
+  meta?: LocalizedText;
+  photo: string;
+  photoAlt: LocalizedText;
+  quote: LocalizedText;
+}
+
 /**
  * Single Source of Truth ("事實表") for WellWithGabriella.
  * Keep NAP, positioning, credentials, pricing, and links identical here
@@ -92,19 +101,19 @@ export const siteConfig = {
     en: ['Hung Hom', 'Happy Valley'],
   },
 
-  // TODO: Confirm final niche positioning (1 target group + 1 district pair + 1 clear outcome)
+  // Niche positioning (1 target group + 1 clear outcome)
   positioning: {
     zh: {
-      h1: '紅磡・跑馬地｜矯正性運動與無痛功能性肌力私人教練',
+      h1: '30+ 女性私人健身教練｜功能性訓練、正念體態改善，以及銀髮族訓練',
       directSummary:
-        'WellWithGabriella 由具備 NASM-CES 矯正訓練、CFSC 功能性肌力及 NKT 神經動能治療資歷的女教練 Gabriella 主理，於紅磡及跑馬地提供一對一私人訓練（每小時 HK$700–$1,000），協助學員從動作評估出發，安全改善體態、建立肌力並養成可持續的健康習慣。',
-      eyebrow: '紅磡 · 跑馬地 · 一對一女健身教練',
+        'WellWithGabriella 由具備 NASM-CES 矯正性訓練、CFSC 功能性肌力及 NKT 神經動能治療資歷的女教練 Gabriella 主理，用功能性訓練幫久坐人群改善核心無力與體態，同時把運動當作照顧壓力與精神狀態的入口。協助學員從動作評估出發，安全地建立肌力並養成可持續的健康習慣。',
+      eyebrow: '致力讓健身回歸身心健康的初心',
     },
     en: {
-      h1: 'Hung Hom & Happy Valley | Corrective Exercise & Pain-Free Functional Strength Coach',
+      h1: '30+ Women’s Personal Trainer | Functional Training, Mindful Posture & Senior Fitness',
       directSummary:
-        'WellWithGabriella offers 1-on-1 personal training in Hung Hom and Happy Valley (HK$700–$1,000/hr) led by female coach Gabriella, holding NASM-ICPT, NASM-CES, CFSC Level 1 & 2, and NKT Level 1 credentials—helping clients improve posture, build functional strength safely, and sustain lifelong wellness.',
-      eyebrow: 'Hung Hom · Happy Valley · 1-on-1 Female Personal Trainer',
+        'WellWithGabriella is led by female coach Gabriella—certified in NASM-CES Corrective Exercise, CFSC Functional Strength, and NKT Neurokinetic Therapy—helping desk-bound adults improve core weakness and posture through functional training while using movement to care for stress and mental well-being. Every journey starts with a movement assessment to build strength safely and sustain lifelong healthy habits.',
+      eyebrow: 'Bringing Fitness Back to Mind-Body Wellness',
     },
   },
 
@@ -384,6 +393,42 @@ export const siteConfig = {
       },
     },
   ] satisfies FaqItem[],
+
+  testimonials: [
+    {
+      id: 'jenny',
+      name: { zh: 'Jenny', en: 'Jenny' },
+      meta: { zh: '重訓與身心連結學員', en: 'Strength & Mind-Body Client' },
+      photo: '/images/testimonials/jenny.jpg',
+      photoAlt: { zh: '學員 Jenny 相片', en: 'Client Jenny portrait' },
+      quote: {
+        zh: 'Gabriella 改變了我對重訓的概念。她耐心聆聽，解釋及指導令我明白對身體的訓練除了力量也要溫柔的心。她很了解如何從身心靈多方面慢慢拆解身體的阻礙（也就是重拾身心的連結）。重訓過程中令我了解肌肉藏著的記憶，已習慣身體虚弱的我，現在竟然有信心多方面會慢慢變好。非常多謝 Gabriella！',
+        en: 'Gabriella completely changed how I view strength training. Through her patient listening, clear explanations, and guidance, I learned that training the body requires gentleness alongside strength. She understands how to gradually release physical blocks from a holistic mind-body perspective and rebuild that connection. Even though I had grown used to feeling physically weak, I now genuinely feel confident that things will keep improving. Thank you so much, Gabriella!',
+      },
+    },
+    {
+      id: 'ada',
+      name: { zh: 'Ada', en: 'Ada' },
+      meta: { zh: '2025年9月7日', en: 'Sep 7, 2025' },
+      photo: '/images/testimonials/ada.jpg',
+      photoAlt: { zh: '學員 Ada 相片', en: 'Client Ada photo' },
+      quote: {
+        zh: '最初做gym係想加快新陳代謝可以食多啲好嘢。點知原來每次上Gabriella堂都長知識，唔止關於weight training，重有飲食,其他健康嘅知識！人到中年，多啲肌肉真係好重要，keep返個新陳代謝，咁個人先至夠穩定同有力！對我黎講，買包包，就不如令自己內外都健康! 而搵到個夾自己，溝通到嘅PT就會更有效。我同Gabriella就幾夾~佢會為我度身訂造唔同嘅training, 重keep review, 會update。',
+        en: 'I first started working out to boost my metabolism so I could enjoy good food, yet every session with Gabriella has taught me so much—not just about weight training, but also nutrition and everyday health! Entering midlife, building muscle is truly essential for keeping metabolism up and feeling stable and strong. Rather than buying another handbag, investing in inner and outer health is so much more worthwhile—and finding a PT you click and communicate well with makes all the difference. Gabriella tailors every program to me and keeps reviewing and updating it as I progress.',
+      },
+    },
+    {
+      id: 'grandma-yuen',
+      name: { zh: '袁婆婆', en: 'Grandma Yuen' },
+      meta: { zh: '銀髮族肌力與活動力訓練（1 年）', en: 'Senior Mobility & Strength (1 Year)' },
+      photo: '/images/testimonials/grandma-yuen.jpg',
+      photoAlt: { zh: '學員袁婆婆相片', en: 'Client Grandma Yuen photo' },
+      quote: {
+        zh: '原本膝頭痛，平日屈膝做家務都有困難，只能勉強彎腰，亦因為行動不便唔敢成日出區外。跟左教練做運動做左一年，開始有信心同朋友去旅行，行樓梯上落亦唔使下下依賴拐仗。唔使終日「無所事事」咁留喺屋企。',
+        en: 'I used to have knee pain that made bending down for daily chores difficult and left me hesitant to travel outside my neighborhood. After training with Gabriella for a year, I feel confident going on trips with friends again, and I no longer have to rely on a walking cane for every flight of stairs—instead of spending all day stuck at home.',
+      },
+    },
+  ] satisfies Testimonial[],
 };
 
 export function getWhatsAppUrl(lang: Lang): string {

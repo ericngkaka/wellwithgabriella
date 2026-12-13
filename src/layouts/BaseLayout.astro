@@ -91,7 +91,7 @@ const htmlLang = lang === 'zh' ? 'zh-HK' : 'en';
             {t.langLabel}
           </a>
           <a
-            class="btn btn-primary btn-sm"
+            class="btn btn-primary btn-sm header-cta"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -112,6 +112,14 @@ const htmlLang = lang === 'zh' ? 'zh-HK' : 'en';
                   </a>
                 ))
               }
+              <a
+                class="btn btn-primary btn-sm mobile-drawer-cta"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.bookCta}
+              </a>
             </nav>
           </details>
         </div>
@@ -131,8 +139,8 @@ const htmlLang = lang === 'zh' ? 'zh-HK' : 'en';
             </a>
             <p class="muted">{t.footerTagline}</p>
             <p class="muted">
-              {lang === 'zh' ? '服務地區：紅磡、跑馬地' : 'Areas: Hung Hom, Happy Valley'} ·{' '}
-              {siteConfig.hourlyRateText[lang]}
+              {lang === 'zh' ? '服務地區：紅磡、跑馬地' : 'Areas: Hung Hom, Happy Valley'}
+              {pageKey !== 'home' && ` · ${siteConfig.hourlyRateText[lang]}`}
             </p>
           </div>
 

@@ -15,10 +15,30 @@ const whatsappUrl = getWhatsAppUrl(lang);
 
 const pageTitle =
   lang === 'zh'
-    ? `${siteConfig.brandName}｜紅磡・跑馬地一對一女健身教練・矯正性訓練`
-    : `${siteConfig.brandName} | 1-on-1 Female Personal Trainer in Hung Hom & Happy Valley`;
+    ? `${siteConfig.brandName}｜30+ 女性私人健身教練｜功能性訓練與銀髮族訓練`
+    : `${siteConfig.brandName} | 30+ Women’s Personal Trainer & Senior Fitness`;
 
-const schemas = [buildLocalBusinessSchema(lang), buildPersonSchema(lang)];
+const schemas = [
+  buildLocalBusinessSchema(lang, { includePriceRange: false }),
+  buildPersonSchema(lang),
+];
+
+const painPoints = {
+  zh: [
+    '過了 30 歲，覺得身體再不動就不行了',
+    '每天久坐，腰有點痛、核心無力、體態愈來愈差',
+    '想減壓，但不知道運動該如何入手',
+    '想練得好看一些，但不想變成健美選手',
+    '試過健身房，但不知從何開始，或者練完反而更痛',
+  ],
+  en: [
+    'Past 30, you feel your body can’t afford to stay inactive anymore',
+    'Long hours of sitting leave you with lower back stiffness, weak core stability, and worsening posture',
+    'You want a healthy outlet to relieve stress, but aren’t sure where to start',
+    'You want to look toned and balanced—not train like a competitive bodybuilder',
+    'You’ve tried the gym before, but felt lost or ended up with more aches afterward',
+  ],
+};
 ---
 
 <BaseLayout
@@ -29,8 +49,8 @@ const schemas = [buildLocalBusinessSchema(lang), buildPersonSchema(lang)];
   schemas={schemas}
 >
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
+    <div class="container">
+      <div class="hero-single">
         <span class="eyebrow">{pos.eyebrow}</span>
         <h1>{pos.h1}</h1>
         <p class="lead-answer">{pos.directSummary}</p>
@@ -48,106 +68,117 @@ const schemas = [buildLocalBusinessSchema(lang), buildPersonSchema(lang)];
           </a>
         </div>
       </div>
-
-      <aside class="fact-box" aria-label={lang === 'zh' ? '教練重點資料' : 'Coach Quick Facts'}>
-        <h2>{lang === 'zh' ? '教練資料一覽' : 'Coach Snapshot'}</h2>
-        <ul class="fact-list">
-          <li>
-            <span class="fact-label">{lang === 'zh' ? '品牌 / 教練' : 'Brand / Coach'}</span>
-            {siteConfig.brandName} ({siteConfig.coachName})
-          </li>
-          <li>
-            <span class="fact-label">{lang === 'zh' ? '授課地區' : 'Training Areas'}</span>
-            {siteConfig.districts[lang].join(' · ')}
-          </li>
-          <li>
-            <span class="fact-label">{lang === 'zh' ? '收費參考' : 'Hourly Rate'}</span>
-            {siteConfig.hourlyRateText[lang]}
-          </li>
-          <li>
-            <span class="fact-label">{lang === 'zh' ? '核心資歷' : 'Core Credentials'}</span>
-            NASM-ICPT · NASM-CES · CFSC Lv1, 2 · FRSA · NKT Lv1 · Harvard Lifestyle &amp; Wellness
-          </li>
-        </ul>
-      </aside>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
-      <h2>{lang === 'zh' ? '三個主要訓練方案' : 'Three Coaching Programs'}</h2>
-      <p class="muted">
-        {
-          lang === 'zh'
-            ? '所有訓練均於紅磡或跑馬地一對一進行，收費介乎 HK$700–$1,000／小時。以下三個方案按學員階段設計：'
-            : 'All sessions are coached 1-on-1 in Hung Hom or Happy Valley at HK$700–$1,000/hour across three structured options:'
-        }
-      </p>
-
-      <div class="grid-3">
-        {
-          siteConfig.packages.map((pkg) => (
-            <article class={`card ${pkg.featured ? 'card-featured' : ''}`}>
-              <span class="badge">{pkg.duration[lang]}</span>
-              <h3>{pkg.name[lang]}</h3>
-              <p class="price-tag">{pkg.price[lang]}</p>
-              <p class="muted">{pkg.audience[lang]}</p>
-              <ul class="check-list">
-                {pkg.highlights[lang].map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-              <div style="margin-top: auto; padding-top: 0.75rem;">
-                <a class="btn btn-secondary btn-sm" href={getPagePath(lang, 'services')}>
-                  {t.learnMore}
-                </a>
-              </div>
-            </article>
-          ))
-        }
+      <h2>{lang === 'zh' ? '你是不是這樣？' : 'Does This Sound Familiar?'}</h2>
+      <div class="card pain-card">
+        <ul class="pain-list">
+          {
+            painPoints[lang].map((point) => (
+              <li>{point}</li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2>{lang === 'zh' ? '為什麼選擇 WellWithGabriella？' : 'Why Train with Gabriella?'}</h2>
+      <h2>{lang === 'zh' ? '為什麼選擇 WellWithGabriella？' : 'Why Choose WellWithGabriella?'}</h2>
       <p class="lead-answer">
         {
           lang === 'zh'
-            ? '有別於只著重流汗或盲目加重嘅一般操練，Gabriella 結合 NASM-CES 矯正性訓練、NKT 神經動能測試與 CFSC 功能性肌力方法，先確保關節活動度與發力順序正確，再安全提升力量，減少受傷與反覆痛症。'
-            : 'Instead of random high-fatigue workouts, Gabriella integrates NASM-CES corrective exercise, NKT neuromuscular screening, and CFSC functional strength principles—restoring proper joint mechanics before building resilient strength.'
+            ? '有別於只著重流汗或盲目加重的一般操練，Gabriella 結合 NASM-CES 矯正性訓練、NKT 神經動能測試與 CFSC 功能性肌力方法，先確保關節活動度與發力順序正確，再安全提升力量，避免受傷與反覆痛症。'
+            : 'Instead of random high-fatigue workouts or chasing heavy weights blindly, Gabriella integrates NASM-CES corrective exercise, NKT neuromuscular screening, and CFSC functional strength principles—ensuring proper joint mobility and activation before building resilient strength, avoiding injury and recurring pain.'
         }
       </p>
 
       <div class="grid-3">
         <div class="card">
-          <h3>{lang === 'zh' ? '1. 矯正評估先行' : '1. Assessment First'}</h3>
-          <p class="muted">
+          <h3>{lang === 'zh' ? '1. 身體評估先行' : '1. Body Assessment First'}</h3>
+          <p class="muted" style="margin: 0;">
+            {lang === 'zh' ? '在評估中為你進行：' : 'Your assessment includes:'}
+          </p>
+          <ul class="check-list">
+            <li>
+              {
+                lang === 'zh' ? (
+                  <>
+                    <strong>Smart Pulse 手指脈搏測試</strong>，了解你目前的身體壓力指數與自律神經平衡狀態。
+                  </>
+                ) : (
+                  <>
+                    <strong>Smart Pulse fingertip testing</strong> to assess your current stress load and autonomic nervous system balance.
+                  </>
+                )
+              }
+            </li>
+            <li>
+              {
+                lang === 'zh' ? (
+                  <>
+                    <strong>體能</strong>評估與<strong>身體排列</strong>評估。
+                  </>
+                ) : (
+                  <>
+                    <strong>Fitness</strong> and <strong>postural alignment</strong> screening.
+                  </>
+                )
+              }
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>
             {
               lang === 'zh'
-                ? '運用 NASM-CES 及 NKT Lv1 找出代償肌群與活動度限制，對症安排熱身與強化。'
-                : 'Uses NASM-CES and NKT Lv1 screening to spot compensations and mobility bottlenecks early.'
+                ? '2. 不盲目追求重量、體態，讓身體安全地向上適應'
+                : '2. Safe Progression Without Blindly Chasing Weight'
+            }
+          </h3>
+          <p class="muted" style="margin: 0;">
+            {
+              lang === 'zh'
+                ? '在了解你的身體狀況和生活模式後，Gabriella 會與你一起訂立一套貼近現實、容易執行的方案，包括：'
+                : 'After understanding your body and lifestyle, Gabriella co-creates a realistic, actionable plan with you, including:'
             }
           </p>
+          <ul class="check-list">
+            <li>
+              {
+                lang === 'zh' ? (
+                  <>
+                    適合你現階段的運動建議，以及可以如何協助你的<strong>指導方向</strong>
+                  </>
+                ) : (
+                  <>
+                    Exercise recommendations tailored to your current stage and a clear <strong>coaching roadmap</strong>
+                  </>
+                )
+              }
+            </li>
+            <li>
+              {
+                lang === 'zh'
+                  ? '壓力調節及生活習慣調整的建議。'
+                  : 'Practical guidance on stress regulation and daily lifestyle adjustments.'
+              }
+            </li>
+          </ul>
         </div>
+
         <div class="card">
-          <h3>{lang === 'zh' ? '2. 安全功能性增肌' : '2. Pain-Free Strength'}</h3>
+          <h3>{lang === 'zh' ? '3. 可持續的健康生活習慣' : '3. Sustainable Healthy Habits'}</h3>
           <p class="muted">
             {
               lang === 'zh'
-                ? '透過 CFSC Lv1 & 2 及 FRSA 功能性肌力課表，建立日常用得著、保護關節嘅真實力量。'
-                : 'Applies CFSC Level 1 & 2 and FRSA methods to build practical strength that protects your joints.'
-            }
-          </p>
-        </div>
-        <div class="card">
-          <h3>{lang === 'zh' ? '3. 生活習慣可持續' : '3. Sustainable Wellness'}</h3>
-          <p class="muted">
-            {
-              lang === 'zh'
-                ? '融入 Harvard 身心健康教練理念，將訓練配合工作節奏、恢復及日常活動，長遠維持成果。'
-                : 'Incorporates Harvard Lifestyle & Wellness coaching so fitness fits realistically into your daily routine.'
+                ? '融入 Harvard 身心健康教練理念，將訓練配合工作節奏、恢復及日常活動，長遠維持成果，幫助你建立日常用得著、保護關節的真實力量。'
+                : 'Incorporating Harvard Lifestyle & Wellness coaching principles, training fits your work rhythm, recovery, and daily life—building practical, joint-friendly strength that lasts.'
             }
           </p>
         </div>
@@ -157,31 +188,39 @@ const schemas = [buildLocalBusinessSchema(lang), buildPersonSchema(lang)];
 
   <section class="section section-alt">
     <div class="container">
-      <h2>{lang === 'zh' ? '學員真實轉變與評估記錄' : 'Client Progress & Case Highlights'}</h2>
-      <p class="muted">
+      <h2>{lang === 'zh' ? '學員真實轉變' : 'Real Client Transformations'}</h2>
+      <p class="lead-answer">
         {
           lang === 'zh'
-            ? '註：依事實原則，此欄將只刊登已獲學員同意並有真實追蹤數據（如訓練週數、每週次數及具體體能／姿勢改善）之個案，待 Gabriella 整理實錄後補上。'
-            : 'Note: Following strict factual standards, this section will feature only verified client outcomes (with explicit consent, exact weeks, session frequency, and measurable progress) once compiled.'
+            ? '在大多數健身課程裡，學生進步往往只以數字呈現——體脂、體重、InBody 結果。但真正的健康，從來不只在報告上發生。課程的重點，是幫助學員學會聆聽自己身體、管理壓力、找到自己生活的節奏。從呼吸模式到動作意識，每一步都是向更整全的健康靠近。所以學生的成果，會是更實在、更真實感受到生命的改變及成長。'
+            : 'In most fitness programs, progress is reduced to numbers—body fat, scale weight, or InBody sheets. Yet true health never happens only on a report. Our coaching focuses on helping clients listen to their bodies, manage stress, and find their own sustainable rhythm—from breathing patterns to movement awareness—leading to tangible, real-life growth and vitality.'
         }
       </p>
 
-      <div class="grid-3">
+      <div class="grid-3 testimonial-grid">
         {
-          [1, 2, 3].map((slot) => (
-            <div class="card">
-              <span class="badge">
-                {lang === 'zh' ? `個案預留位 #${slot}` : `Case Slot #${slot}`}
-              </span>
-              <h3>
-                {lang === 'zh' ? '[待補：學員背景與目標]' : '[Pending: Client Background & Goal]'}
-              </h3>
-              <p class="muted">
-                {lang === 'zh'
-                  ? '格式預留：訓練週數、每週次數、具體改善指標（例如深蹲角度、肩頸緊繃或肌力變化）。'
-                  : 'Reserved format: training duration, weekly frequency, and measurable posture or strength improvement.'}
-              </p>
-            </div>
+          siteConfig.testimonials.map((item) => (
+            <article class="testimonial-frame-card">
+              <div class="testimonial-avatar">
+                <img
+                  src={item.photo}
+                  alt={item.photoAlt[lang]}
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                />
+              </div>
+              <span class="testimonial-quote-mark testimonial-quote-open" aria-hidden="true">“</span>
+              <div class="testimonial-stars" aria-label={lang === 'zh' ? '五星推薦' : '5 out of 5 stars'}>
+                ★★★★★
+              </div>
+              <blockquote class="testimonial-quote">{item.quote[lang]}</blockquote>
+              <footer class="testimonial-author">
+                <strong>— {item.name[lang]}</strong>
+                {item.meta && <span class="testimonial-meta">{item.meta[lang]}</span>}
+              </footer>
+              <span class="testimonial-quote-mark testimonial-quote-close" aria-hidden="true">”</span>
+            </article>
           ))
         }
       </div>
