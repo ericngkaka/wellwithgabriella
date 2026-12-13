@@ -16,6 +16,9 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# Archives
+*.zip
+
 # macOS and editor files
 .DS_Store
 .vscode/*
