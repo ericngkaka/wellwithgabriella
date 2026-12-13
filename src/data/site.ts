@@ -398,7 +398,7 @@ export const siteConfig = {
     {
       id: 'jenny',
       name: { zh: 'Jenny', en: 'Jenny' },
-      meta: { zh: '重訓與身心連結學員', en: 'Strength & Mind-Body Client' },
+      meta: { zh: '重訓與身心連結學員（2年）', en: 'Strength & Mind-Body Client (2 Years)' },
       photo: '/images/testimonials/jenny.jpg',
       photoAlt: { zh: '學員 Jenny 相片', en: 'Client Jenny portrait' },
       quote: {
@@ -409,7 +409,7 @@ export const siteConfig = {
     {
       id: 'ada',
       name: { zh: 'Ada', en: 'Ada' },
-      meta: { zh: '2025年9月7日', en: 'Sep 7, 2025' },
+      meta: { zh: '健身訓練學員（3年）', en: 'Strength Training Client (3 Years)' },
       photo: '/images/testimonials/ada.jpg',
       photoAlt: { zh: '學員 Ada 相片', en: 'Client Ada photo' },
       quote: {
